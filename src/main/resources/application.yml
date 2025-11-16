@@ -1,0 +1,54 @@
+# SPRING CONFIGURATION - Do not remove
+
+# Se muestra comentado las propiedades para conectarse con el servidor de configuracion     
+#spring:
+#  config:
+#    import: "optional:configserver:"
+#  cloud:
+#    config:
+#      uri: [[cambiame]]
+#      name: calculadora-examen-opo-ms   
+
+
+#Este bloque debe trasladarse al repositorio git de configuracion
+spring:
+  application:
+    name: '@project.artifactId@'
+    version: '@project.version@'
+
+logging:
+  level:
+    root: INFO
+    
+fwk:
+  swagger:
+    app:
+      name: calculadora-examen-opo-ms API
+      version: 1.0.0
+      basepackage: es.juntadeandalucia.iaap.seleccion.calculadoraexamenopoms.controller
+      description: The calculadora-examen-opo-ms api
+
+  otlp:
+    enabled: false
+    grpc:
+      enabled: false
+      url: http://localhost:4317 #cambiar por la url de OTELCollector para grpc
+    http:
+      url: http://localhost:4318 #cambiar por la url de OTELCollector para http
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include:  'metrics'
+
+  otlp:
+    metrics:
+      export:
+        enabled: false
+       
+  tracing:
+    sampling:
+      probability: 1.0   
+   
+      

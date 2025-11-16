@@ -1,0 +1,45 @@
+{
+  "pipeline": {
+    "stack":{
+      "maven":{
+        "pom_path": "./pom.xml",
+        "JDKVersion": "OpenJDK 21",
+        "mavenVersion": "Maven 3.6.3",
+        "compileGoals": "clean install -DskipTests"
+      }
+    },
+    "deployTo": ["tomcat8"],
+    "gitRepo":{
+      "repoURL":"cambiame-url-repo-git",
+      "repoID":"cambiame-id-repo-git"
+    },
+    "artifactInfo":{
+      "artifactName": "config-server-ms",
+      "artifactVersion":"1.0.1-SNAPSHOT"
+    },
+    "notifications": {
+      "dev": "cambiame-email-notificacion",
+      "notify_all_stages": true
+    },
+    "e2eFramework": [
+    {
+      "framework": "",
+      "version": "",
+      "test_path":""
+    }
+    ]
+  },
+  "environments": {
+    "TEST": {
+      "contenedores": {
+        "namespace": "cadenaunica"
+      }
+    },
+    "PRE": {
+      "contenedores": {
+        "namespace": "cadenaunica"
+      }
+    }
+
+  }
+}

@@ -1,0 +1,35 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: calculadora-examen-opo-ms-test
+  labels:
+    app: calculadora-examen-opo-ms-test
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: calculadora-examen-opo-ms-test
+  template:
+    metadata:
+      labels:
+        app: calculadora-examen-opo-ms-test
+    spec:
+      containers:
+      - name: calculadora-examen-opo-ms
+        image: cambiame-image-quay:X.Y.Z-test
+        command: ["java"]
+        args: ["-jar","-Dspring.profiles.active=test","/app.jar"]
+        imagePullPolicy: Always
+        ports:
+        - containerPort: 8080
+          protocol: TCP
+        resources:
+          limits:
+            cpu: 500m
+            memory: 1Gi
+          requests:
+            cpu: 200m
+            memory: 300Mi
+      imagePullSecrets:
+        - name: docker
+        - name: quay-secret-token

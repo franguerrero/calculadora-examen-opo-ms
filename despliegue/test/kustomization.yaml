@@ -1,0 +1,8 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+- calculadora-examen-opo-ms-deploy.yaml
+- calculadora-examen-opo-ms-service.yaml
+- calculadora-examen-opo-ms-route.yaml
+- calculadora-examen-opo-ms-secret.yaml
+images:

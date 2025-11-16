@@ -1,0 +1,18 @@
+kind: Route
+apiVersion: route.openshift.io/v1
+metadata:
+  name: calculadora-examen-opo-ms-route-pro
+  namespace: des-[cambiame-namespace-openshift]
+  labels:
+    app: calculadora-examen-opo-ms-pro
+spec:
+  host: [cambiame-host]
+  to:
+    kind: Service
+    name: calculadora-examen-opo-ms-svc
+    weight: 100
+  port:
+    targetPort: 8080
+  tls:
+    termination: edge
+  wildcardPolicy: None

@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  app: calculadora-examen-opo-ms-pre
+  name: calculadora-examen-opo-ms-svc
+spec:
+  selector:
+    app: calculadora-examen-opo-ms-pre
+  ports:
+    - protocol: TCP
+      port: 8080
+      targetPort: 8080
+  type: ClusterIP
